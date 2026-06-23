@@ -1,0 +1,20 @@
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+.product-grid__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.product-grid__details-link {
+  font-size: 0.9rem;
+  color: #007bff;
+  text-decoration: none;
+}
+.product-grid__details-link:hover {
+  text-decoration: underline;
+}

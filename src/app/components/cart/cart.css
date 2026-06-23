@@ -1,0 +1,113 @@
+.cart {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 350px;
+  height: 100vh;
+  background: white;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
+  transition: right 0.3s ease;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+.cart--open {
+  right: 0;
+}
+.cart__content {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+.cart__items-list {
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 1rem;
+  padding-right: 0.5rem;
+}
+.cart__item {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+.cart__item-img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.cart__item-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  font-size: 0.9rem;
+}
+.cart__item-unit-price {
+  color: #666;
+}
+.cart__item-qty-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.3rem 0;
+}
+.cart__item-qty-input {
+  width: 50px;
+  padding: 2px;
+}
+.cart__item-total {
+  font-weight: bold;
+  color: #222;
+  margin: 0.2rem 0;
+}
+.cart__item-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.cart__item-remove-btn {
+  /* Added styles to match the design */
+}
+.cart__footer {
+  border-top: 2px solid #eee;
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+.cart__summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+}
+.cart__summary-row--discount {
+  color: red;
+  font-style: italic;
+}
+.cart__summary-row--total {
+  font-weight: bold;
+  font-size: 1.2rem;
+  border-top: 1px solid #ddd;
+  padding-top: 0.5rem;
+}
+.cart__checkout-btn {
+  background: green;
+  color: white;
+  padding: 1rem;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+}
+.cart__close-btn {
+  background: #ccc;
+  padding: 0.5rem;
+  border: none;
+  cursor: pointer;
+}

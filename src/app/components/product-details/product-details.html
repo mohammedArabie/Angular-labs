@@ -1,0 +1,18 @@
+<div class="product-details">
+  <div class="product-details__card" *ngIf="product">
+    <img [src]="product.image" [alt]="product.title" class="product-details__image" />
+    <div class="product-details__info">
+      <h1 class="product-details__title">{{ product.title }}</h1>
+      <p class="product-details__category">{{ product.category }}</p>
+      <p class="product-details__price">{{ product.price | currency }}</p>
+      <p class="product-details__description">
+        This is a high-quality {{ product.title }}. Perfectly designed for your everyday needs with
+        the best performance and durability in the market.
+      </p>
+      <button class="product-details__button" (click)="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+  <div *ngIf="!product">
+    <p>Product not found!</p>
+  </div>
+</div>

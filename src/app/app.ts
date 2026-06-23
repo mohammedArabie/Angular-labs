@@ -1,12 +1,23 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { HeaderComponent } from './components/header/header';
+import { CartComponent } from './components/cart/cart';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [HeaderComponent, CartComponent, RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styles: `
+    main {
+      padding: 2rem;
+    }
+  `,
 })
 export class App {
-  protected readonly title = signal('day1');
+  isCartOpen = false;
+
+  handleToggleCart(isOpen: boolean) {
+    this.isCartOpen = isOpen;
+  }
 }
