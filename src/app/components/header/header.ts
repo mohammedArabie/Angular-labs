@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CartService } from '../../services/cart';
 
@@ -10,6 +10,6 @@ import { CartService } from '../../services/cart';
   styleUrl: './header.css',
 })
 export class HeaderComponent {
-  constructor(public cartService: CartService) {}
-  @Output() toggleCart = new EventEmitter<boolean>();
+  public cartService = inject(CartService);
+  toggleCart = output<boolean>();
 }

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CartService } from '../../services/cart';
 import { FormsModule } from '@angular/forms';
@@ -11,13 +11,17 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './cart.css',
 })
 export class CartComponent {
-  constructor(public cartService: CartService) {}
+  public cartService = inject(CartService);
 
-  @Input() isOpen: boolean = false;
-  @Output() toggleCart = new EventEmitter<boolean>();
+  isOpen = input<boolean>(false);
+  toggleCart = output<boolean>();
 
   updateQty(id: number, event: any) {
     const val = parseInt(event.target.value, 10);
     this.cartService.updateQuantity(id, val);
+  }
+
+  closeCart() {
+    this.toggleCart.emit(false);
   }
 }

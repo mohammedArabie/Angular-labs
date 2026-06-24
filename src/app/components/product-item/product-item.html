@@ -1,8 +1,8 @@
 <div class="product-card">
-  <a [routerLink]="['/product', product.id]" style="text-decoration: none; color: inherit">
-    <img [src]="product.image" [alt]="product.title" class="product-card__image" />
-    <h3 class="product-card__title">{{ product.title }}</h3>
+  <a [routerLink]="['/product', product().id]" style="text-decoration: none; color: inherit">
+    <img [src]="product().thumbnail" [alt]="product().title" class="product-card__image" />
+    <h3 class="product-card__title">{{ product().title }}</h3>
   </a>
-  <p class="product-card__price">{{ product.price | currency }}</p>
+  <p class="product-card__price">{{ product().price | currency }}</p>
   <button class="product-card__button" (click)="sendToCart()">Add to Cart</button>
 </div>

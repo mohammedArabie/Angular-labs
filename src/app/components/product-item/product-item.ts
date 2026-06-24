@@ -1,6 +1,7 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
-import { RouterLink } from '@angular/router'; // Fixed: RouterLink is in @angular/router, not @angular/common
+import { RouterLink } from '@angular/router';
+import { Product } from '../../services/product';
 
 @Component({
   selector: 'app-product-item',
@@ -10,10 +11,10 @@ import { RouterLink } from '@angular/router'; // Fixed: RouterLink is in @angula
   styleUrl: './product-item.css',
 })
 export class ProductItemComponent {
-  @Input() product!: any;
-  @Output() onAddToCart = new EventEmitter<any>();
+  product = input.required<Product>();
+  onAddToCart = output<Product>();
 
   sendToCart() {
-    this.onAddToCart.emit(this.product);
+    this.onAddToCart.emit(this.product());
   }
 }

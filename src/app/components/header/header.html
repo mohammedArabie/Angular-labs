@@ -2,8 +2,8 @@
   <div class="header__logo">🛒 MyStore</div>
   <div class="header__cart-trigger" (click)="toggleCart.emit(true)">
     <span style="color: white">Cart</span>
-    <span class="header__badge" *ngIf="cartService.cartItems$ | async">
-      {{ cartService.getTotalItems() }}
+    <span class="header__badge" *ngIf="cartService.items().length > 0">
+      {{ cartService.totalItems() }}
     </span>
   </div>
 </header>

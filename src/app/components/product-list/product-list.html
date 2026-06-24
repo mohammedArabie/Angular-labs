@@ -1,5 +1,5 @@
 <div class="product-grid">
-  <div *ngFor="let product of products" class="product-grid__item">
+  <div *ngFor="let product of products()" class="product-grid__item">
     <app-product-item [product]="product" (onAddToCart)="addToCart($event)" />
   </div>
 </div>
