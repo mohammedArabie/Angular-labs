@@ -1,5 +1,13 @@
 <header class="header">
-  <div class="header__logo">🛒 MyStore</div>
+  <div class="header__nav">
+    <a routerLink="/" class="header__logo">🛒 MyStore</a>
+    <nav class="header__links">
+      <a routerLink="/" class="header__link"
+         [ngStyle]="{'text-decoration': 'none', 'color': 'white'}">Home</a>
+      <a routerLink="/product/new" class="header__link"
+         [ngStyle]="{'text-decoration': 'none', 'color': 'white'}">+ Add</a>
+    </nav>
+  </div>
   <div class="header__cart-trigger" (click)="toggleCart.emit(true)">
     <span style="color: white">Cart</span>
     <span class="header__badge" *ngIf="cartService.items().length > 0">

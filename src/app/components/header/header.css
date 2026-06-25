@@ -12,6 +12,25 @@
 .header__logo {
   font-size: 1.5rem;
   font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.header__links {
+  display: flex;
+  gap: 1rem;
+}
+.header__link {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+.header__link:hover {
+  background: #444;
 }
 .header__cart-trigger {
   cursor: pointer;

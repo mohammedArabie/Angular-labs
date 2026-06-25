@@ -1,11 +1,12 @@
 import { Component, inject, output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgStyle } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { CartService } from '../../services/cart';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, NgStyle, RouterLink],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })

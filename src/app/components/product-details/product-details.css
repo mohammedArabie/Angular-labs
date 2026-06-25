@@ -52,3 +52,26 @@
 .product-details__button:hover {
   background: #2ecc71;
 }
+.product-details__button--danger {
+  background: #e74c3c;
+}
+.product-details__button--danger:hover {
+  background: #c0392b;
+}
+.product-details__link {
+  padding: 12px 25px;
+  background: #3498db;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 16px;
+  transition: 0.3s;
+  display: inline-flex;
+  align-items: center;
+}
+.product-details__link:hover {
+  background: #2980b9;
+}
+.product-details__card--expanded {
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+}

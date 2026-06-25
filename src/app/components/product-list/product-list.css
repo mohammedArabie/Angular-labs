@@ -18,3 +18,9 @@
 .product-grid__details-link:hover {
   text-decoration: underline;
 }
+.product-grid__item--featured {
+  border: 2px solid #ff9800;
+  border-radius: 12px;
+  padding: 8px;
+  background: #fff8e1;
+}

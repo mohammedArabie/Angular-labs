@@ -1,5 +1,50 @@
+<!-- ngStyle + [innerHTML] example -->
+<div [ngStyle]="{
+  'text-align': 'center',
+  'padding': '1rem',
+  'margin-bottom': '1rem',
+  'background': '#e3f2fd',
+  'border-radius': '8px',
+  'font-size': '18px'
+}">
+  <span [innerHTML]="greeting"></span>
+</div>
+
 <div class="product-grid">
-  <div *ngFor="let product of products()" class="product-grid__item">
+  <div *ngFor="let product of products(); let i = index" class="product-grid__item"
+       [ngClass]="{'product-grid__item--featured': i === featuredIndex()}"
+       appHighlight="#ffecb3">
+
     <app-product-item [product]="product" (onAddToCart)="addToCart($event)" />
+
+    <!-- shortTitle pipe example -->
+    <p [ngStyle]="{'font-size': '13px', 'color': '#888', 'margin': '2px 0'}">
+      <em>{{ product.title | shortTitle:20 }}</em>
+    </p>
+
+    <div style="display: flex; gap: 8px; margin-top: 4px;">
+      <a [routerLink]="['/product', product.id]"
+         [ngStyle]="{'font-size': '13px', 'color': '#007bff', 'cursor': 'pointer'}">
+        View
+      </a>
+      <a [routerLink]="['/product', product.id, 'edit']"
+         [ngStyle]="{'font-size': '13px', 'color': '#28a745', 'cursor': 'pointer'}">
+        Edit
+      </a>
+      <button (click)="setFeatured(i)"
+              [ngStyle]="{'font-size': '12px', 'background': 'none', 'border': 'none', 'color': '#6c757d', 'cursor': 'pointer', 'padding': '0'}">
+        ★ Feature
+      </button>
+      <button (click)="deleteProduct(product.id)"
+              [ngStyle]="{'font-size': '12px', 'background': 'none', 'border': 'none', 'color': '#dc3545', 'cursor': 'pointer', 'padding': '0'}">
+        ✕ Delete
+      </button>
+    </div>
   </div>
+</div>
+
+<!-- custom structural directive *appIfNot example -->
+<div *appIfNot="products().length > 0"
+     [ngStyle]="{'text-align': 'center', 'padding': '3rem', 'color': '#999'}">
+  <p>No products available. <a routerLink="/product/new">Add one here</a>.</p>
 </div>

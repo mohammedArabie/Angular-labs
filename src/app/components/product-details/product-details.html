@@ -1,20 +1,52 @@
-<div class="product-details">
-  <div *ngIf="isLoading()">
-    <p>Loading product details...</p>
-  </div>
-  <div class="product-details__card" *ngIf="!isLoading() && product()">
-    <img [src]="product()?.thumbnail" [alt]="product()?.title" class="product-details__image" />
-    <div class="product-details__info">
-      <h1 class="product-details__title">{{ product()?.title }}</h1>
-      <p class="product-details__category">{{ product()?.category }}</p>
-      <p class="product-details__price">{{ product()?.price | currency }}</p>
-      <p class="product-details__description">
-        {{ product()?.description }}
+<div class="product-details" *ngIf="product(); else notFound"
+     [ngStyle]="{'display': 'flex', 'justify-content': 'center', 'padding': '2rem'}">
+
+  <div class="product-details__card"
+       [ngClass]="{'product-details__card--expanded': showFull()}"
+       appHighlight="#e3f2fd">
+
+    <img [src]="product()?.thumbnail" [alt]="product()?.title"
+         [ngStyle]="{'max-width': '300px', 'border-radius': '8px', 'margin-bottom': '1rem'}" />
+
+    <div [ngStyle]="{'max-width': '500px'}">
+      <h1 [innerHTML]="product()?.title"></h1>
+
+      <p [ngStyle]="{'color': '#666', 'font-size': '14px'}">
+        Category: <strong>{{ product()?.category }}</strong>
       </p>
-      <button class="product-details__button" (click)="addToCart()">Add to Cart</button>
+
+      <p [ngStyle]="{'font-size': '24px', 'color': '#2e7d32', 'font-weight': 'bold'}">
+        {{ product()?.price | currency }}
+      </p>
+
+      <!-- description with toggle and [innerHTML] -->
+      <p [ngStyle]="{'margin': '1rem 0', 'line-height': '1.6', 'color': '#333'}"
+         *ngIf="showFull()">
+        <span [innerHTML]="product()?.description"></span>
+      </p>
+      <p [ngStyle]="{'margin': '1rem 0', 'line-height': '1.6', 'color': '#333'}"
+           *appIfNot="showFull()">
+          <span [innerHTML]="(product()?.description ?? '' | slice:0:100) + '...' "></span>
+      </p>
+
+      <button (click)="toggleDescription()"
+              [ngStyle]="{'background': 'none', 'border': 'none', 'color': '#007bff', 'cursor': 'pointer', 'padding': '0', 'margin-bottom': '1rem'}">
+        {{ showFull() ? 'Show less' : 'Show full description' }}
+      </button>
+
+      <div [ngStyle]="{'display': 'flex', 'gap': '10px', 'margin-top': '1rem'}">
+        <button class="product-details__button" (click)="addToCart()">Add to Cart</button>
+        <a [routerLink]="['/product', product()?.id, 'edit']" class="product-details__link">Edit</a>
+        <button class="product-details__button product-details__button--danger" (click)="deleteProduct()">Delete</button>
+        <a routerLink="/" class="product-details__link">← Back</a>
+      </div>
     </div>
   </div>
-  <div *ngIf="!isLoading() && !product()">
-    <p>Product not found!</p>
-  </div>
 </div>
+
+<ng-template #notFound>
+  <div [ngStyle]="{'text-align': 'center', 'padding': '3rem', 'color': '#999'}">
+    <p>Product not found.</p>
+    <a routerLink="/">← Back to list</a>
+  </div>
+</ng-template>
