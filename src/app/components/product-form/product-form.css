@@ -1,0 +1,67 @@
+.product-form {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-form__back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #007bff;
+  text-decoration: none;
+}
+
+.product-form h2 {
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.product-form__field {
+  margin-bottom: 1rem;
+}
+
+.product-form__field label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.product-form__field input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.product-form__field input:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+.product-form__error {
+  color: #dc3545;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+
+.product-form__submit {
+  width: 100%;
+  padding: 0.75rem;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.product-form__submit:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}

@@ -22,6 +22,10 @@
   font-weight: bold;
   margin: 0;
 }
+.product-card__actions {
+  display: flex;
+  gap: 0.25rem;
+}
 .product-card__button {
   background: #007bff;
   color: white;
@@ -29,7 +33,32 @@
   padding: 0.5rem;
   cursor: pointer;
   border-radius: 4px;
+  flex: 1;
 }
 .product-card__button:hover {
   background: #0056b3;
+}
+.product-card__edit {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  border-radius: 4px;
+  flex: 1;
+}
+.product-card__edit:hover {
+  background: #1e7e34;
+}
+.product-card__delete {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  border-radius: 4px;
+  flex: 1;
+}
+.product-card__delete:hover {
+  background: #c82333;
 }

@@ -1,0 +1,83 @@
+<div class="product-form">
+  <a routerLink="/" class="product-form__back">Back to Products</a>
+  <h2>{{ isEditMode ? 'Edit Product' : 'Add Product' }}</h2>
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    <div class="product-form__field">
+      <label for="title">Title</label>
+      <input id="title" formControlName="title" placeholder="Product title" />
+      <div
+        class="product-form__error"
+        *ngIf="
+          productForm.get('title')?.invalid &&
+          productForm.get('title')?.touched
+        "
+      >
+        Title is required
+      </div>
+    </div>
+
+    <div class="product-form__field">
+      <label for="price">Price</label>
+      <input
+        id="price"
+        type="number"
+        formControlName="price"
+        placeholder="Product price"
+      />
+      <div
+        class="product-form__error"
+        *ngIf="
+          productForm.get('price')?.invalid &&
+          productForm.get('price')?.touched
+        "
+      >
+        <span *ngIf="productForm.get('price')?.errors?.['required']"
+          >Price is required</span
+        >
+        <span *ngIf="productForm.get('price')?.errors?.['min']"
+          >Price must be 0 or more</span
+        >
+      </div>
+    </div>
+
+    <div class="product-form__field">
+      <label for="image">Image URL</label>
+      <input id="image" formControlName="image" placeholder="Image URL" />
+      <div
+        class="product-form__error"
+        *ngIf="
+          productForm.get('image')?.invalid &&
+          productForm.get('image')?.touched
+        "
+      >
+        Image URL is required
+      </div>
+    </div>
+
+    <div class="product-form__field">
+      <label for="category">Category</label>
+      <input
+        id="category"
+        formControlName="category"
+        placeholder="Category"
+      />
+      <div
+        class="product-form__error"
+        *ngIf="
+          productForm.get('category')?.invalid &&
+          productForm.get('category')?.touched
+        "
+      >
+        Category is required
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="product-form__submit"
+      [disabled]="productForm.invalid"
+    >
+      {{ isEditMode ? 'Update Product' : 'Add Product' }}
+    </button>
+  </form>
+</div>

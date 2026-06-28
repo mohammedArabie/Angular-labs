@@ -1,5 +1,14 @@
+<div class="product-list__header">
+  <h2>Products</h2>
+  <a routerLink="/product/add" class="product-list__add">Add Product</a>
+</div>
 <div class="product-grid">
   <div *ngFor="let product of products" class="product-grid__item">
-    <app-product-item [product]="product" (onAddToCart)="addToCart($event)" />
+    <app-product-item
+      [product]="product"
+      (onAddToCart)="addToCart($event)"
+      (onEdit)="editProduct(product.id)"
+      (onDelete)="deleteProduct(product.id)"
+    />
   </div>
 </div>

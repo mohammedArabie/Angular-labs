@@ -4,5 +4,9 @@
     <h3 class="product-card__title">{{ product.title }}</h3>
   </a>
   <p class="product-card__price">{{ product.price | currency }}</p>
-  <button class="product-card__button" (click)="sendToCart()">Add to Cart</button>
+  <div class="product-card__actions">
+    <button class="product-card__button" (click)="sendToCart()">Add to Cart</button>
+    <button class="product-card__edit" (click)="editProduct()">Edit</button>
+    <button class="product-card__delete" (click)="deleteProduct()">Delete</button>
+  </div>
 </div>
